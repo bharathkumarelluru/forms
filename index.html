@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="en">
+	<head>
+		<meta charset="UTF-8" />
+		<title>Course Registration Form</title>
+	</head>
+	<body>
+		<h1>Course Registration Form</h1>
+
+		<form
+			action="/submit-registration"
+			method="post"
+			enctype="multipart/form-data"
+		>
+			<!-- Personal details fieldset -->
+			<fieldset style="border:1px solid #000; padding:12px;">
+				<legend style="font-weight:bold;">Personal details</legend>
+
+				<table
+					border="0"
+					cellpadding="6"
+					cellspacing="0"
+					aria-label="Personal details form"
+				>
+					<tr>
+						<td>
+							<label for="first_name">First Name</label>
+						</td>
+						<td>
+							<input
+								type="text"
+								id="first_name"
+								name="first_name"
+								placeholder="Ex: Harshit"
+								required
+							/>
+						</td>
+					</tr>
+
+					<tr>
+						<td>
+							<label for="surname">Surname</label>
+						</td>
+						<td>
+							<input
+								type="text"
+								id="surname"
+								name="surname"
+								placeholder="Ex: T"
+							/>
+						</td>
+					</tr>
+
+					<tr>
+						<td>
+							<label for="mobile">Mobile number</label>
+						</td>
+						<td>
+							<input
+								type="tel"
+								id="mobile"
+								name="mobile"
+								placeholder="Ex: 987-897-0987"
+								required
+							/>
+						</td>
+					</tr>
+
+					<tr>
+						<td>
+							<label for="email">Email</label>
+						</td>
+						<td>
+							<input
+								type="email"
+								id="email"
+								name="email"
+								placeholder="Ex: harshit@gmail.com"
+								required
+							/>
+						</td>
+					</tr>
+
+					<tr>
+						<td>
+							<label for="password">Password</label>
+						</td>
+						<td>
+							<input
+								type="password"
+								id="password"
+								name="password"
+								placeholder="8 characters"
+								required
+							/>
+						</td>
+					</tr>
+
+					<tr>
+						<td>
+							<label for="confirm_password"
+								>Confirm Password</label
+							>
+						</td>
+						<td>
+							<input
+								type="password"
+								id="confirm_password"
+								name="confirm_password"
+								placeholder="8 characters"
+								required
+							/>
+						</td>
+					</tr>
+
+					<tr>
+						<td>
+							<label for="dob">DOB</label>
+						</td>
+						<td>
+							<input
+								type="date"
+								id="dob"
+								name="dob"
+								placeholder="dd/mm/yyyy"
+								required
+							/>
+						</td>
+					</tr>
+
+					<tr>
+						<td>
+							<label for="age">AGE</label>
+						</td>
+						<td>
+							<input
+								type="number"
+								id="age"
+								name="age"
+								min="18"
+								max="100"
+								placeholder=""
+								required
+							/>
+						</td>
+					</tr>
+
+					<tr>
+						<td>
+							<span>Gender</span>
+						</td>
+						<td>
+							<input
+								type="radio"
+								id="gender_male"
+								name="gender"
+								value="Male"
+								required
+							/>
+							<label for="gender_male">Male</label>
+
+							<input
+								type="radio"
+								id="gender_female"
+								name="gender"
+								value="Female"
+							/>
+							<label for="gender_female">Female</label>
+
+							<input
+								type="radio"
+								id="gender_others"
+								name="gender"
+								value="Others"
+								required
+							/>
+							<label for="gender_others">Others</label>
+						</td>
+					</tr>
+
+					<tr>
+						<td>
+							<label for="country">Country</label>
+						</td>
+						<td>
+							<select name="" id=""><option value="India">India</option>
+              <option value="USA">USA</option>
+              <option value="China">China</option></select>
+						</td>
+					</tr>
+
+					<tr>
+						<td>
+							<label for="profile_picture">Upload Picture</label>
+						</td>
+						<td>
+							<input
+								type="file"
+								id="profile_picture"
+								name="profile_picture"
+							/>
+						</td>
+					</tr>
+
+					<tr>
+						<td>
+							<button type="reset">Reset</button>
+						</td>
+					</tr>
+				</table>
+			</fieldset>
+
+			<!-- Course details fieldset -->
+			<fieldset
+				style="border:1px solid #000; padding:12px; margin-top:16px;"
+			>
+				<legend style="font-weight:bold;">Course Details</legend>
+
+				<label for="course">Select Course</label><br />
+
+				<select id="course" name="course" required>
+					<option value="" selected disabled>Select a course</option>
+					<option value="Java Full Stack">Java Full Stack</option>
+					<option value="DSA">DSA</option>
+					<option value="AI">AI</option>
+					<option value="Data Science">Data Science</option></select
+				><br />
+
+				<span>Delivery Mode</span>
+
+				<input
+					type="radio"
+					id="delivery_online"
+					name="delivery_mode"
+					value="Online"
+					required
+				/>
+				<label for="delivery_online">ONLINE</label>
+
+				<input
+					type="radio"
+					id="delivery_offline"
+					name="delivery_mode"
+					value="Offline"
+				/>
+				<label for="delivery_offline">OFFLINE</label><br />
+
+				<label for="institute">Institute Name:</label>
+
+				<input
+					type="text"
+					id="institute"
+					name="institute"
+					value="TAP ACADEMY"
+					readonly
+				/><br />
+
+				<label for="coding_level"
+					>Choose your present Coding knowledge level</label
+				>
+
+				<!-- Static representation of a slider (no JS) -->
+				<input
+					type="range"
+					id="coding_level"
+					name="coding_level"
+					min="1"
+					max="5"
+					value="3"
+				/><br />
+
+				<label for="comments">Comments</label><br />
+
+				<textarea
+					id="comments"
+					name="comments"
+					rows="4"
+					cols="40"
+				></textarea>
+			</fieldset>
+			<br />
+			<input type="submit" />
+		</form>
+	</body>
+</html>
